@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<unload unload_date="2025-09-03 16:32:40">
+<sys_script_client action="INSERT_OR_UPDATE">
+<active>true</active>
+<applies_extended>false</applies_extended>
+<condition/>
+<description/>
+<field>u_admin_number</field>
+<global>true</global>
+<isolate_script>true</isolate_script>
+<messages/>
+<name>Auto populate</name>
+<order/>
+<script><![CDATA[function onChange(control, oldValue, newValue, isLoading, isTemplate) {
+
+   if (isLoading || newValue === '') {
+
+      return;
+
+   }
+
+
+   //Type appropriate comment here, and begin script below
+
+   var a = g_form.getReference('u_admission_number');
+
+   g_form.setValue('u_admin_date',a.u_admin_date);
+
+   g_form.setValue('u_grade',a.u_grade);
+
+   g_form.setValue('u_student_name',a.u_student_name);
+
+   g_form.setValue('u_father_name',a.u_father_name);
+
+   g_form.setValue('u_mother_name',a.u_mother_name);
+
+   g_form.setValue('u_father_cell',a.u_father_cell);
+
+   g_form.setValue('u_mother_cell',a.u_mother_cell);
+
+
+
+   g_form.setDisabled('u_admin_date',a.u_admin_date);
+
+   g_form.setDisabled('u_grade',a.u_grade);
+
+   g_form.setDisabled('u_student_name',a.u_student_name);
+
+   g_form.setDisabled('u_father_name',a.u_father_name);
+
+   g_form.setDisabled('u_mother_name',a.u_mother_name);
+
+   g_form.setDisabled('u_father_cell',a.u_father_cell);
+
+   g_form.setDisabled('u_mother_cell',a.u_mother_cell);
+
+}
+
+]]></script>
+<sys_class_name>sys_script_client</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2025-09-02 15:51:44</sys_created_on>
+<sys_domain>global</sys_domain>
+<sys_domain_path>/</sys_domain_path>
+<sys_id>9f9e8cb8c3ffa610e4ad38bc05013194</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_name>Auto populate</sys_name>
+<sys_overrides display_value=""/>
+<sys_package display_value="Global" source="global">global</sys_package>
+<sys_policy/>
+<sys_scope display_value="Global">global</sys_scope>
+<sys_update_name>sys_script_client_9f9e8cb8c3ffa610e4ad38bc05013194</sys_update_name>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2025-09-03 16:32:09</sys_updated_on>
+<table>u_admission</table>
+<type>onChange</type>
+<ui_type>1</ui_type>
+<view/>
+</sys_script_client>
+</unload>
